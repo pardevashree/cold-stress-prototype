@@ -1,0 +1,11 @@
+seed: 42
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  reports: reports
+  registry: registry
+split:
+  test_size: 0.2
+  val_size: 0.2
+features:
+  resting_minutes: 5
