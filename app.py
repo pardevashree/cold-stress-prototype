@@ -2,10 +2,29 @@ import gradio as gr
 
 from coldstress.predictor import predict
 
+# Handle prediction errors and display clear messages.
+def run_prediction(*inputs):
+    try:
+        return predict(*inputs)
+
+    except FileNotFoundError:
+        raise gr.Error(
+            "The selected model is unavailable. "
+            "Please contact the application administrator."
+        )
+
+    except ValueError as exc:
+        raise gr.Error(str(exc))
+
+    except Exception:
+        raise gr.Error(
+            "Prediction failed. Please try again or contact support."
+        )
+
 
 # Create the Gradio interface
 demo = gr.Interface(
-    fn=predict,
+    fn=run_prediction,
     inputs=[
         gr.Number(label="5-minute Heart Rate"),
         gr.Number(label="5-minute Wrist Temperature"),
