@@ -1,4 +1,5 @@
 {
+  "run_id": "ed7707f93a4e4aeaa7cded45f090a5e0",
   "model": "logistic_C_0.1",
   "feature_set": "compact",
   "feature_count": 12,
@@ -18,5 +19,5 @@
     "roc_auc": 0.7550640279394645,
     "average_precision": 0.17390458710896825
   },
-  "version": "v0001"
+  "version": "v0002"
 }

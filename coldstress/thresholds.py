@@ -4,15 +4,17 @@ import pandas as pd
 from sklearn.base import clone
 
 from coldstress.config import load_config
-from coldstress.data import group_folds
+from coldstress.data import file_hash, group_folds
 from coldstress.evaluate import calculate_metrics
 from coldstress.models import build_models
 from coldstress.prepare import get_data
+from coldstress.tracking import log_run
 
 
-# Compare thresholds using development data only.
+# Compare decision thresholds using development data only.
 def compare_thresholds(cfg):
     dev, _, full_columns = get_data(cfg)
+    data_hash = file_hash(cfg["paths"]["raw_data"])
 
     feature_sets = {
         "full": full_columns,
@@ -32,6 +34,7 @@ def compare_thresholds(cfg):
                 train = dev.iloc[tr]
                 val = dev.iloc[va]
 
+                # Fit preprocessing and model on training rows only.
                 model = clone(estimator)
                 model.fit(train[columns], train["cold"])
 
@@ -41,6 +44,18 @@ def compare_thresholds(cfg):
                     predictions = (probabilities >= threshold).astype(int)
 
                     metrics = calculate_metrics(val["cold"], predictions, probabilities)
+
+                    # Record each threshold evaluation.
+                    log_run(
+                        cfg,
+                        model_name=name,
+                        feature_set=feature_set,
+                        stage="threshold_comparison",
+                        metrics=metrics,
+                        data_hash=data_hash,
+                        fold=fold,
+                        threshold=threshold,
+                    )
 
                     results.append(
                         {
@@ -84,6 +99,7 @@ def main():
     reports = Path(cfg["paths"]["reports"])
     reports.mkdir(parents=True, exist_ok=True)
 
+    # Save detailed and summarized threshold results.
     results.to_csv(reports / "threshold_folds.csv", index=False)
     summary.to_csv(reports / "threshold_results.csv", index=False)
 
@@ -92,6 +108,8 @@ def main():
 
     print("\nConfigurations meeting both targets:")
     print(summary["meets_target"].sum())
+
+    print("\nThreshold results and experiment history saved.")
 
 
 if __name__ == "__main__":

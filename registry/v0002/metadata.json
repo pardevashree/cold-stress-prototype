@@ -1,0 +1,162 @@
+{
+  "version": "v0002",
+  "created_at": "2026-12-12T16:27:38.625340+00:00",
+  "model_name": "logistic_C_0.1",
+  "feature_set": "compact",
+  "feature_columns": [
+    "mean.hr_5",
+    "mean.WristT_5",
+    "mean.AnkleT_5",
+    "mean.PantT_5",
+    "mean.hr_60",
+    "mean.WristT_60",
+    "mean.AnkleT_60",
+    "mean.PantT_60",
+    "delta.hr",
+    "delta.WristT",
+    "delta.AnkleT",
+    "delta.PantT"
+  ],
+  "threshold": 0.5,
+  "seed": 42,
+  "settings": {
+    "seed": 42,
+    "paths": {
+      "raw_data": "data/raw/raw_data_Liu.csv",
+      "reports": "reports",
+      "registry": "registry"
+    },
+    "data": {
+      "expected_sha256": "5cf458abe9bcf3dc607f8807f8e2502bcdde69c78a4affa9fbbca238233471c2",
+      "id_column": "ID",
+      "time_column": "Vote_time",
+      "target_column": "therm_sens",
+      "cold_threshold": -1.0,
+      "drop_columns": [
+        "therm_pref",
+        "Sex",
+        "Age",
+        "Height",
+        "Weight",
+        "ColdSens",
+        "ColdExp",
+        "Workhr",
+        "Coffeeintake",
+        "location"
+      ],
+      "drop_sparse_columns": [
+        "mean.act_5",
+        "grad.act_5",
+        "sd.act_5",
+        "grad.act_15",
+        "sd.act_15"
+      ],
+      "core_signals": [
+        "mean.hr_5",
+        "mean.WristT_5",
+        "mean.AnkleT_5",
+        "mean.PantT_5"
+      ]
+    },
+    "split": {
+      "n_test_people": 3,
+      "min_test_cold_rows": 60,
+      "n_folds": 5
+    },
+    "features": {
+      "short_window": 5,
+      "long_window": 60,
+      "delta_stat": "mean",
+      "delta_signals": [
+        "hr",
+        "WristT",
+        "AnkleT",
+        "PantT"
+      ],
+      "compact_columns": [
+        "mean.hr_5",
+        "mean.WristT_5",
+        "mean.AnkleT_5",
+        "mean.PantT_5",
+        "mean.hr_60",
+        "mean.WristT_60",
+        "mean.AnkleT_60",
+        "mean.PantT_60",
+        "delta.hr",
+        "delta.WristT",
+        "delta.AnkleT",
+        "delta.PantT"
+      ]
+    },
+    "model": {
+      "impute_strategy": "median",
+      "decision_threshold": 0.5,
+      "threshold_candidates": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "minimum_recall": 0.5,
+      "minimum_precision": 0.25,
+      "selected_model": "logistic_C_0.1",
+      "selected_feature_set": "compact",
+      "logistic_regression": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "max_iter": 1000,
+        "class_weight": "balanced"
+      },
+      "random_forest": {
+        "n_estimators": 100,
+        "max_depth": [
+          5,
+          10
+        ],
+        "class_weight": "balanced"
+      },
+      "pytorch": {
+        "hidden_sizes": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "epochs": 50,
+        "batch_size": 64
+      }
+    },
+    "baselines": {
+      "majority_class": 0,
+      "ankle_column": "mean.AnkleT_5",
+      "ankle_threshold": 28.0
+    }
+  },
+  "metrics": {
+    "accuracy": 0.5888051668460711,
+    "precision": 0.13033175355450238,
+    "recall": 0.7857142857142857,
+    "f1": 0.22357723577235772,
+    "tn": 492,
+    "fp": 367,
+    "fn": 15,
+    "tp": 55,
+    "roc_auc": 0.7550640279394645,
+    "average_precision": 0.17390458710896825
+  },
+  "data_sha256": "5cf458abe9bcf3dc607f8807f8e2502bcdde69c78a4affa9fbbca238233471c2",
+  "model_sha256": "59d99afc983a534ce6121ab7b429b8b441ed88156b238d71357fd72303909790",
+  "library_versions": {
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "torch": "2.2.2",
+    "joblib": "1.6.0"
+  }
+}

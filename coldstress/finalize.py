@@ -11,6 +11,7 @@ from coldstress.evaluate import calculate_metrics
 from coldstress.models import build_models
 from coldstress.prepare import get_data
 from coldstress.registry import save_model
+from coldstress.tracking import log_run
 
 logger = logging.getLogger(__name__)
 
@@ -44,10 +45,22 @@ def finalize_model(cfg):
     reports = Path(cfg["paths"]["reports"])
     reports.mkdir(parents=True, exist_ok=True)
 
-    # Save the final evaluation results.
     data_hash = file_hash(cfg["paths"]["raw_data"])
 
+    # Record the final experiment immediately after evaluation.
+    record = log_run(
+        cfg,
+        model_name=model_name,
+        feature_set=feature_set,
+        stage="final_evaluation",
+        metrics=metrics,
+        data_hash=data_hash,
+        threshold=threshold,
+    )
+
+    # Prepare the final evaluation results.
     final_results = {
+        "run_id": record["run_id"],
         "model": model_name,
         "feature_set": feature_set,
         "feature_count": len(columns),
@@ -58,7 +71,7 @@ def finalize_model(cfg):
         "metrics": metrics,
     }
 
-    # Save the fitted model and generate its model card.
+    # Save the fitted pipeline in a new registry version.
     version = save_model(model, cfg, columns, metrics, data_hash)
 
     metadata = json.loads((version / "metadata.json").read_text(encoding="utf-8"))
@@ -67,6 +80,7 @@ def finalize_model(cfg):
 
     final_results["version"] = version.name
 
+    # Save the final evaluation report.
     (reports / "final.json").write_text(
         json.dumps(final_results, indent=2, allow_nan=False),
         encoding="utf-8",
@@ -86,6 +100,7 @@ def finalize_model(cfg):
 
     worst.to_csv(reports / "worst_predictions.csv", index=False)
 
+    # Display the final evaluation results.
     print("\nFinal held-out test results:")
 
     for name, value in metrics.items():
@@ -97,6 +112,7 @@ def finalize_model(cfg):
     print(f"\nModel version: {version.name}")
     print("Final results and model card saved successfully.")
     print("Error analysis saved successfully.")
+    print("Final experiment recorded successfully.")
 
     return final_results
 

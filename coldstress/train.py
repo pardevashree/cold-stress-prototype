@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn.base import clone
 
 from coldstress.config import load_config
-from coldstress.data import group_folds
+from coldstress.data import file_hash, group_folds
 from coldstress.evaluate import (
     calculate_metrics,
     majority_baseline,
@@ -13,6 +13,7 @@ from coldstress.evaluate import (
 )
 from coldstress.models import build_models
 from coldstress.prepare import get_data
+from coldstress.tracking import log_run
 
 logger = logging.getLogger(__name__)
 
@@ -20,6 +21,7 @@ logger = logging.getLogger(__name__)
 # Compare baselines and models using person-grouped cross-validation.
 def compare_models(cfg, dev, full_columns):
     results = []
+    data_hash = file_hash(cfg["paths"]["raw_data"])
 
     feature_sets = {
         "full": full_columns,
@@ -44,6 +46,17 @@ def compare_models(cfg, dev, full_columns):
 
         for name, predictions in baselines.items():
             metrics = calculate_metrics(y_val, predictions)
+
+            # Record the baseline experiment.
+            log_run(
+                cfg,
+                model_name=name,
+                feature_set="baseline",
+                stage="cross_validation",
+                metrics=metrics,
+                data_hash=data_hash,
+                fold=fold,
+            )
 
             results.append(
                 {
@@ -75,6 +88,18 @@ def compare_models(cfg, dev, full_columns):
                 predictions = (probabilities >= threshold).astype(int)
 
                 metrics = calculate_metrics(y_val, predictions, probabilities)
+
+                # Record the experiment immediately after evaluation.
+                log_run(
+                    cfg,
+                    model_name=name,
+                    feature_set=feature_name,
+                    stage="cross_validation",
+                    metrics=metrics,
+                    data_hash=data_hash,
+                    fold=fold,
+                    threshold=threshold,
+                )
 
                 results.append(
                     {
@@ -133,6 +158,7 @@ def main():
     print(summary.round(4).to_string(index=False))
 
     print("\nValidation results saved successfully.")
+    print("Experiment history saved to reports/runs.jsonl.")
 
 
 if __name__ == "__main__":
