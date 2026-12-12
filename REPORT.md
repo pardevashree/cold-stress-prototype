@@ -154,6 +154,8 @@ Seven thresholds from 0.3 to 0.9 were evaluated for Logistic Regression using de
 
 No tested configuration achieved both precision and recall targets. The compact model with threshold 0.5 was retained because of its higher recall and simpler inputs.
 
+The validation scores reported for the selected model are slightly optimistic, because the model, feature set and threshold were chosen as the best of several options on the same five folds. The held-out test is the fairer estimate, and it was lower (F1 0.224 on test against 0.229 in validation, with precision 0.130 against 0.146).
+
 Detailed results are saved in `reports/threshold_results.csv`.
 
 ### Final held-out evaluation
