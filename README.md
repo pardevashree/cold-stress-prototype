@@ -31,7 +31,7 @@ Can wearable sensor data predict cold sensation in individuals who were not incl
 
 **Not feasible as stated.**
 
-The selected model detects many cold observations (validation recall 0.633) but does not meet the precision target set in SCOPE.md (0.146 against 0.25). Its mean validation F1 (0.229) is only 0.02 above the simple ankle-temperature rule (0.208), less than the fold-to-fold spread of about 0.06. More participants, better sensor data and external validation under realistic cold conditions are needed before this could be reconsidered.
+The selected model detects many cold observations (validation recall 0.633) but does not meet the precision target set in SCOPE.md (0.146 against 0.25). Its mean validation F1 (0.229) is only 0.02 above the simple ankle-temperature rule (0.208), less than the fold-to-fold spread of about 0.06, and on the three held-out participants the rule scored higher (F1 0.2828 against 0.2236). More participants, better sensor data and external validation under realistic cold conditions are needed before this could be reconsidered.
 
 ## 2. Dataset
 
@@ -185,6 +185,7 @@ All five folds contain both target classes, with no participant overlap between 
 Missing-value imputation and feature scaling are fitted on training rows only.
 
 The held-out test set was not used for model or threshold selection.
+
 The three held-out participants were scored 3 times with the same frozen model and threshold (the saved versions v0001 and v0002, plus one fresh-clone verification run that created v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.  
 
 ## 8. Model Comparison
@@ -251,6 +252,8 @@ Threshold comparison results are available in `reports/threshold_results.csv`.
 The model detects 55 of 70 cold observations but produces 367 false alarms.
 
 The precision requirement was not met. These results do not support reliable real-world deployment.
+
+On the same three held-out participants, the simple ankle-temperature rule reached an F1 of 0.2828, higher than the selected model's 0.2236. With only three participants and 70 cold observations this is a noisy comparison, but it is consistent with the validation result, where the model's advantage over the rule (0.02) was smaller than the fold-to-fold spread. The selected model therefore did not beat the simple baseline on unseen people, which meets the "not feasible as stated" condition in SCOPE.md.
 
 ## 10. Error Analysis
 

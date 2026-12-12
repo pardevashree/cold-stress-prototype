@@ -8,7 +8,7 @@
 
 **Verdict: Not feasible as stated.**
 
-The selected logistic regression model reached a mean validation recall of 0.633 but a precision of only 0.146, against the targets of recall ≥ 0.50 and precision ≥ 0.25 set in SCOPE.md. Its mean F1 of 0.229 beat the simple ankle-temperature rule (0.208) by only 0.02, which is less than the fold-to-fold spread of about 0.06. On the three unseen test participants it found 55 of 70 cold observations but raised 367 false alarms (precision 0.130, recall 0.786). More participants, better sensor data and validation under realistic cold conditions would have to change before this could be reconsidered.
+The selected logistic regression model reached a mean validation recall of 0.633 but a precision of only 0.146, against the targets of recall ≥ 0.50 and precision ≥ 0.25 set in SCOPE.md. Its mean validation F1 of 0.229 beat the simple ankle-temperature rule (0.208) by only 0.02, which is less than the fold-to-fold spread of about 0.06. On the three unseen test participants it found 55 of 70 cold observations but raised 367 false alarms (precision 0.130, recall 0.786), and its F1 (0.2236) was lower than the ankle-temperature rule's (0.2828). More participants, better sensor data and validation under realistic cold conditions would have to change before this could be reconsidered.
 
 ## Problem and capstone link
 
@@ -120,7 +120,7 @@ The predefined success criteria were:
 - Achieve at least 50% mean validation recall.
 - Achieve at least 25% mean validation precision.
 
-The selected model exceeded both baselines but did not satisfy the precision requirement.
+In validation, the selected model exceeded both baselines on mean F1 but did not satisfy the precision requirement. On the held-out participants it did not beat the ankle-temperature rule.
 
 ### Cross-validation results
 
@@ -179,6 +179,8 @@ Detailed results are saved in `reports/threshold_results.csv`.
 The model detected 55 of 70 actual cold observations. However, only approximately 13% of its cold predictions were correct.
 
 The high false-alarm rate supports the verdict of not feasible as stated. No model settings or thresholds were changed based on held-out performance.
+
+On the same three held-out participants, the simple ankle-temperature rule reached an F1 of 0.2828, higher than the selected model's 0.2236. With only three participants and 70 cold observations this is a noisy comparison, but it is consistent with the validation result, where the model's advantage over the rule (0.02) was smaller than the fold-to-fold spread. The selected model therefore did not beat the simple baseline on unseen people, which meets the "not feasible as stated" condition in SCOPE.md.
 
 ### Per-participant evaluation
 
