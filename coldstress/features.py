@@ -30,4 +30,4 @@ def build_imputer(cfg: dict):
     .fit(), so call fit on training rows only."""
     from sklearn.impute import SimpleImputer
 
-    return SimpleImputer(strategy=cfg["model"]["impute_strategy"])
+    return SimpleImputer(strategy=cfg["model"]["impute_strategy"], keep_empty_features=True)
