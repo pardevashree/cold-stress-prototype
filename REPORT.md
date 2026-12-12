@@ -276,6 +276,8 @@ We recommend collecting wearable measurements from more diverse participants und
 
 Logistic Regression should remain an initial baseline because it performed competitively and was easier to explain and deploy.
 
+Before comparing models again, the neural network should be tuned as carefully as the other models, and every model should use the same rule for choosing its decision threshold. The label should also be reconsidered: a self-reported vote should be replaced or supported by an objective measure of cold stress that suits the capstone setting.
+
 The feasibility verdict could change if future experiments consistently exceed both baselines and achieve at least 25% precision and 50% recall on a larger independent participant-level dataset.
 
 Until then, the prototype should remain a research demonstration.
