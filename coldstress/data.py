@@ -24,6 +24,15 @@ def load_raw(cfg: dict) -> pd.DataFrame:
             f"Raw data not found at {path}. Download it from "
             "https://doi.org/10.17632/6r9xpkxgjr.1 and put it there."
         )
+    # Verify the original dataset before loading it.
+    expected_hash = cfg["data"]["expected_sha256"]
+    actual_hash = file_hash(str(path))
+
+    if actual_hash != expected_hash:
+        raise ValueError(
+            "Dataset fingerprint mismatch. Please use the original dataset."
+        )
+
     df = pd.read_csv(path)
     df[cfg["data"]["time_column"]] = pd.to_datetime(df[cfg["data"]["time_column"]])
     return df
@@ -98,6 +107,7 @@ def group_folds(dev: pd.DataFrame, cfg: dict):
 
 def load_split(cfg: dict | None = None):
     cfg = cfg or load_config()
-    df = clean(add_label(load_raw(cfg), cfg), cfg)
+    # Clean the data before creating the binary target.
+    df = add_label(clean(load_raw(cfg), cfg), cfg)
     dev, test = split_people(df, cfg)
     return dev, test, feature_columns(df, cfg)

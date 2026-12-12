@@ -4,6 +4,7 @@ paths:
   reports: reports
   registry: registry
 data:
+  expected_sha256: "5cf458abe9bcf3dc607f8807f8e2502bcdde69c78a4affa9fbbca238233471c2"
   id_column: ID
   time_column: Vote_time
   target_column: therm_sens
