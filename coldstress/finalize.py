@@ -3,6 +3,7 @@ import logging
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from coldstress.card import write_model_card
 from coldstress.config import load_config
@@ -14,6 +15,40 @@ from coldstress.registry import save_model
 from coldstress.tracking import log_run
 
 logger = logging.getLogger(__name__)
+
+
+# Generate evaluation results for each held-out participant.
+def save_participant_results(test, probabilities, predictions, cfg):
+    evaluation = test.copy()
+    evaluation["probability"] = probabilities
+    evaluation["prediction"] = predictions
+
+    results = []
+    id_column = cfg["data"]["id_column"]
+
+    for person, group in evaluation.groupby(id_column):
+        metrics = calculate_metrics(
+            group["cold"],
+            group["prediction"],
+            group["probability"],
+        )
+
+        results.append(
+            {
+                "participant": person,
+                "observations": len(group),
+                "cold_observations": int(group["cold"].sum()),
+                **metrics,
+            }
+        )
+
+    reports = Path(cfg["paths"]["reports"])
+    reports.mkdir(parents=True, exist_ok=True)
+
+    summary = pd.DataFrame(results)
+    summary.to_csv(reports / "per_participant.csv", index=False)
+
+    return summary
 
 
 # Train and evaluate only the previously selected model.
@@ -40,7 +75,9 @@ def finalize_model(cfg):
     probabilities = model.predict_proba(test[columns])[:, 1]
     predictions = (probabilities >= threshold).astype(int)
 
-    metrics = calculate_metrics(test["cold"], predictions, probabilities)
+    metrics = calculate_metrics(
+        test["cold"], predictions, probabilities
+    )
 
     reports = Path(cfg["paths"]["reports"])
     reports.mkdir(parents=True, exist_ok=True)
@@ -58,7 +95,6 @@ def finalize_model(cfg):
         threshold=threshold,
     )
 
-    # Prepare the final evaluation results.
     final_results = {
         "run_id": record["run_id"],
         "model": model_name,
@@ -72,9 +108,13 @@ def finalize_model(cfg):
     }
 
     # Save the fitted pipeline in a new registry version.
-    version = save_model(model, cfg, columns, metrics, data_hash)
+    version = save_model(
+        model, cfg, columns, metrics, data_hash
+    )
 
-    metadata = json.loads((version / "metadata.json").read_text(encoding="utf-8"))
+    metadata = json.loads(
+        (version / "metadata.json").read_text(encoding="utf-8")
+    )
 
     write_model_card(version, metadata)
 
@@ -92,13 +132,24 @@ def finalize_model(cfg):
     errors["predicted"] = predictions
     errors["cold_probability"] = probabilities
 
-    errors["absolute_error"] = np.abs(errors["actual"] - probabilities)
+    errors["absolute_error"] = np.abs(
+        errors["actual"] - probabilities
+    )
 
     errors["missing_features"] = test[columns].isna().sum(axis=1)
 
-    worst = errors.sort_values("absolute_error", ascending=False).head(10)
+    worst = errors.sort_values(
+        "absolute_error", ascending=False
+    ).head(10)
 
-    worst.to_csv(reports / "worst_predictions.csv", index=False)
+    worst.to_csv(
+        reports / "worst_predictions.csv", index=False
+    )
+
+    # Save performance for each held-out participant.
+    save_participant_results(
+        test, probabilities, predictions, cfg
+    )
 
     # Display the final evaluation results.
     print("\nFinal held-out test results:")
@@ -112,6 +163,7 @@ def finalize_model(cfg):
     print(f"\nModel version: {version.name}")
     print("Final results and model card saved successfully.")
     print("Error analysis saved successfully.")
+    print("Per-participant results saved successfully.")
     print("Final experiment recorded successfully.")
 
     return final_results

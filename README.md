@@ -267,6 +267,10 @@ Detailed evidence is available in:
 - `reports/worst_predictions.csv`
 - `reports/error_analysis.md`
 
+Per-participant evaluation showed considerable variation in F1-score,
+ranging from 0.0201 to 0.4024 across the three held-out individuals.
+Detailed results are available in `reports/per_participant.csv`.
+
 ## 11. Model Registry and Experiment Tracking
 
 The trained pipeline includes imputation, scaling and classification.
@@ -326,6 +330,18 @@ Individual missing measurements are accepted, but completely missing inputs are 
 
 The reported probability is an uncalibrated model score and should not be interpreted as a medical risk estimate.
 
+### Prediction Performance
+
+A local CPU prediction, including initial model loading and integrity
+verification, completed in 0.5762 seconds, meeting the required
+five-second limit.
+
+Verification evidence is saved in `reports/prediction_check.txt`.
+
+Sensor input limits and the default model version are defined in
+`configs/base.yaml`. Supported environment variables are documented
+in `.env.example`.
+
 ### Hugging Face Space
 
 Deployment link: Pending team integration.
@@ -340,7 +356,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-The backend currently has 48 passing automated tests, covering:
+The backend currently has 54 passing automated tests, covering:
 
 - Data cleaning and target creation.
 - Dataset integrity and missing files.
