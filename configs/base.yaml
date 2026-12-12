@@ -4,6 +4,7 @@ paths:
   reports: reports
   registry: registry
 data:
+  expected_sha256: "5cf458abe9bcf3dc607f8807f8e2502bcdde69c78a4affa9fbbca238233471c2"
   id_column: ID
   time_column: Vote_time
   target_column: therm_sens
@@ -43,5 +44,53 @@ features:
     - WristT
     - AnkleT
     - PantT
+  compact_columns:
+    - mean.hr_5
+    - mean.WristT_5
+    - mean.AnkleT_5
+    - mean.PantT_5
+    - mean.hr_60
+    - mean.WristT_60
+    - mean.AnkleT_60
+    - mean.PantT_60
+    - delta.hr
+    - delta.WristT
+    - delta.AnkleT
+    - delta.PantT
 model:
   impute_strategy: median
+  decision_threshold: 0.5
+  threshold_candidates: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  minimum_recall: 0.5
+  minimum_precision: 0.25
+  selected_model: logistic_C_0.1
+  selected_feature_set: compact
+  logistic_regression:
+    C: [0.1, 1.0, 10.0]
+    max_iter: 1000
+    class_weight: balanced
+
+  random_forest:
+    n_estimators: 100
+    max_depth: [5, 10]
+    class_weight: balanced
+
+  pytorch:
+    hidden_sizes: [32, 16]
+    learning_rate: 0.001
+    epochs: 50
+    batch_size: 64
+baselines:
+  majority_class: 0
+  ankle_column: mean.AnkleT_5
+  ankle_threshold: 28.0  
+
+prediction:
+  default_version: v0003
+  sensor_limits:
+    heart_rate:
+      min: 20
+      max: 250
+    temperature:
+      min: -30
+      max: 60  
