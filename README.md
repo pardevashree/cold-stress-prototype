@@ -185,6 +185,7 @@ All five folds contain both target classes, with no participant overlap between 
 Missing-value imputation and feature scaling are fitted on training rows only.
 
 The held-out test set was not used for model or threshold selection.
+The three held-out participants were scored 3 times with the same frozen model and threshold (the saved versions v0001 and v0002, plus one fresh-clone verification run that created v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.  
 
 ## 8. Model Comparison
 

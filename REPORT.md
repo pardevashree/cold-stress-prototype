@@ -75,6 +75,8 @@ Five-fold stratified grouped cross-validation was performed using seed 42. Every
 
 The held-out participants were evaluated only after model, feature and threshold selection.
 
+The three held-out participants were scored 3 times with the same frozen model and threshold (the saved versions v0001 and v0002, plus one fresh-clone verification run that created v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.  
+
 ### Features and leakage prevention
 
 Two feature sets were compared:
