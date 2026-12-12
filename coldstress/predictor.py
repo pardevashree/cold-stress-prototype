@@ -68,22 +68,40 @@ def predict(
     ankle_60,
     pant_60,
 ):
-    version = os.getenv("MODEL_VERSION", "v0001")
-    model, metadata = load_model(version)
+    cfg = load_config()
+    settings = cfg["prediction"]
+
+    # Read the model version from the environment or configuration.
+    version = os.getenv("MODEL_VERSION", settings["default_version"])
+
+    # Read sensor validation limits from configuration.
+    hr_limits = settings["sensor_limits"]["heart_rate"]
+    temp_limits = settings["sensor_limits"]["temperature"]
+
+    hr_min = hr_limits["min"]
+    hr_max = hr_limits["max"]
+    temp_min = temp_limits["min"]
+    temp_max = temp_limits["max"]
 
     values = {
-        "mean.hr_5": validate_sensor(hr_5, "5-minute heart rate", 20, 250),
-        "mean.WristT_5": validate_sensor(wrist_5, "5-minute wrist temperature", -30, 60),
-        "mean.AnkleT_5": validate_sensor(ankle_5, "5-minute ankle temperature", -30, 60),
-        "mean.PantT_5": validate_sensor(pant_5, "5-minute pant temperature", -30, 60),
-        "mean.hr_60": validate_sensor(hr_60, "60-minute heart rate", 20, 250),
-        "mean.WristT_60": validate_sensor(wrist_60, "60-minute wrist temperature", -30, 60),
-        "mean.AnkleT_60": validate_sensor(ankle_60, "60-minute ankle temperature", -30, 60),
-        "mean.PantT_60": validate_sensor(pant_60, "60-minute pant temperature", -30, 60),
+        "mean.hr_5": validate_sensor(hr_5, "5-minute heart rate", hr_min, hr_max),
+        "mean.WristT_5": validate_sensor(wrist_5, "5-minute wrist temperature", temp_min, temp_max),
+        "mean.AnkleT_5": validate_sensor(ankle_5, "5-minute ankle temperature", temp_min, temp_max),
+        "mean.PantT_5": validate_sensor(pant_5, "5-minute pant temperature", temp_min, temp_max),
+        "mean.hr_60": validate_sensor(hr_60, "60-minute heart rate", hr_min, hr_max),
+        "mean.WristT_60": validate_sensor(
+            wrist_60, "60-minute wrist temperature", temp_min, temp_max
+        ),
+        "mean.AnkleT_60": validate_sensor(
+            ankle_60, "60-minute ankle temperature", temp_min, temp_max
+        ),
+        "mean.PantT_60": validate_sensor(pant_60, "60-minute pant temperature", temp_min, temp_max),
     }
 
     if all(pd.isna(value) for value in values.values()):
         raise ValueError("At least one sensor measurement is required.")
+
+    model, metadata = load_model(version)
 
     # Apply the same feature engineering used during training.
     X = pd.DataFrame([values])

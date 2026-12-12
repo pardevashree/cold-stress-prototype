@@ -309,3 +309,44 @@ def test_experiment_tracking(cfg, tmp_path):
 
     assert len(records) == 2
     assert records[0] != records[1]
+
+
+# Verify environment variable overrides.
+def test_environment_override(monkeypatch, tmp_path):
+    monkeypatch.setenv("RAW_DATA_PATH", str(tmp_path / "sample.csv"))
+    cfg = load_config()
+
+    assert cfg["paths"]["raw_data"] == str(tmp_path / "sample.csv")
+
+
+# A missing configuration file must be rejected.
+def test_missing_config(monkeypatch, tmp_path):
+    monkeypatch.setenv("CONFIG_PATH", str(tmp_path / "missing.yaml"))
+
+    with pytest.raises(FileNotFoundError, match="Configuration file not found"):
+        load_config()
+
+
+# A configuration without required settings must be rejected.
+def test_invalid_config(monkeypatch, tmp_path):
+    path = tmp_path / "invalid.yaml"
+    path.write_text("seed: 42\n")
+
+    monkeypatch.setenv("CONFIG_PATH", str(path))
+
+    with pytest.raises(ValueError, match="Missing configuration section"):
+        load_config()
+
+
+# Unexpected columns must never become model features.
+@pytest.mark.parametrize(
+    "column",
+    ["future_temperature", "target_copy", "unknown_sensor"],
+)
+def test_unexpected_feature(cfg, sample_data, column):
+    sample_data[column] = 1
+
+    columns = feature_columns(sample_data, cfg)
+
+    assert column not in columns
+    assert "mean.hr_5" in columns
