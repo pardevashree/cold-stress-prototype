@@ -86,7 +86,7 @@ baselines:
   ankle_threshold: 28.0  
 
 prediction:
-  default_version: v0001
+  default_version: v0003
   sensor_limits:
     heart_rate:
       min: 20

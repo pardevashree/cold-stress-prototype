@@ -9,7 +9,6 @@ import joblib
 import numpy as np
 import pandas as pd
 import sklearn
-import torch
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +37,17 @@ def create_version(registry_path):
 
 
 # Save the fitted model pipeline and its metadata.
-def save_model(model, cfg, columns, metrics, data_hash):
+def save_model(
+    model,
+    cfg,
+    columns,
+    metrics,
+    data_hash,
+    test_baselines=None,
+):
+    # Import PyTorch only when saving training metadata.
+    import torch
+
     version = create_version(cfg["paths"]["registry"])
 
     model_path = version / "model.joblib"
@@ -54,6 +63,7 @@ def save_model(model, cfg, columns, metrics, data_hash):
         "seed": cfg["seed"],
         "settings": cfg,
         "metrics": metrics,
+        "test_baselines": test_baselines or {},
         "data_sha256": data_hash,
         "model_sha256": model_hash(model_path),
         "library_versions": {

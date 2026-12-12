@@ -57,13 +57,16 @@ def load_config(path="configs/base.yaml"):
     if not 0 <= threshold <= 1:
         raise ValueError("Decision threshold must be between 0 and 1.")
 
+    # Validate and normalize the dataset fingerprint.
     fingerprint = cfg["data"]["expected_sha256"]
 
     if (
         not isinstance(fingerprint, str)
         or len(fingerprint) != 64
-        or any(c not in "0123456789abcdef" for c in fingerprint)
+        or any(c not in "0123456789abcdefABCDEF" for c in fingerprint)
     ):
         raise ValueError("Invalid expected SHA-256 fingerprint.")
+
+    cfg["data"]["expected_sha256"] = fingerprint.lower()
 
     return cfg
