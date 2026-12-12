@@ -31,7 +31,7 @@ Can wearable sensor data predict cold sensation in individuals who were not incl
 
 **Not feasible as stated.**
 
-Although the selected model detects many cold observations and exceeds both baselines on mean validation F1, it does not meet the predefined precision requirement. Additional participants, improved sensor data quality and external validation are needed before real-world deployment.
+The selected model detects many cold observations (validation recall 0.633) but does not meet the precision target set in SCOPE.md (0.146 against 0.25). Its mean validation F1 (0.229) is only 0.02 above the simple ankle-temperature rule (0.208), less than the fold-to-fold spread of about 0.06. More participants, better sensor data and external validation under realistic cold conditions are needed before this could be reconsidered.
 
 ## 2. Dataset
 

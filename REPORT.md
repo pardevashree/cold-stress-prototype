@@ -8,7 +8,7 @@
 
 **Verdict: Not feasible as stated.**
 
-The selected Logistic Regression model achieved a mean validation F1-score of 0.2294, exceeding both baselines, but its precision of 14.62% did not meet the predefined requirement of 25%. On three unseen participants, the model detected 55 of 70 cold observations but produced 367 false positives. More participants, improved sensor data quality and validation under realistic cold working conditions are needed before real-world deployment.
+The selected logistic regression model reached a mean validation recall of 0.633 but a precision of only 0.146, against the targets of recall ≥ 0.50 and precision ≥ 0.25 set in SCOPE.md. Its mean F1 of 0.229 beat the simple ankle-temperature rule (0.208) by only 0.02, which is less than the fold-to-fold spread of about 0.06. On the three unseen test participants it found 55 of 70 cold observations but raised 367 false alarms (precision 0.130, recall 0.786). More participants, better sensor data and validation under realistic cold conditions would have to change before this could be reconsidered.
 
 ## Problem and capstone link
 
