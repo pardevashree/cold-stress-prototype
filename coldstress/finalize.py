@@ -75,9 +75,7 @@ def finalize_model(cfg):
     probabilities = model.predict_proba(test[columns])[:, 1]
     predictions = (probabilities >= threshold).astype(int)
 
-    metrics = calculate_metrics(
-        test["cold"], predictions, probabilities
-    )
+    metrics = calculate_metrics(test["cold"], predictions, probabilities)
 
     reports = Path(cfg["paths"]["reports"])
     reports.mkdir(parents=True, exist_ok=True)
@@ -108,13 +106,9 @@ def finalize_model(cfg):
     }
 
     # Save the fitted pipeline in a new registry version.
-    version = save_model(
-        model, cfg, columns, metrics, data_hash
-    )
+    version = save_model(model, cfg, columns, metrics, data_hash)
 
-    metadata = json.loads(
-        (version / "metadata.json").read_text(encoding="utf-8")
-    )
+    metadata = json.loads((version / "metadata.json").read_text(encoding="utf-8"))
 
     write_model_card(version, metadata)
 
@@ -132,24 +126,16 @@ def finalize_model(cfg):
     errors["predicted"] = predictions
     errors["cold_probability"] = probabilities
 
-    errors["absolute_error"] = np.abs(
-        errors["actual"] - probabilities
-    )
+    errors["absolute_error"] = np.abs(errors["actual"] - probabilities)
 
     errors["missing_features"] = test[columns].isna().sum(axis=1)
 
-    worst = errors.sort_values(
-        "absolute_error", ascending=False
-    ).head(10)
+    worst = errors.sort_values("absolute_error", ascending=False).head(10)
 
-    worst.to_csv(
-        reports / "worst_predictions.csv", index=False
-    )
+    worst.to_csv(reports / "worst_predictions.csv", index=False)
 
     # Save performance for each held-out participant.
-    save_participant_results(
-        test, probabilities, predictions, cfg
-    )
+    save_participant_results(test, probabilities, predictions, cfg)
 
     # Display the final evaluation results.
     print("\nFinal held-out test results:")
