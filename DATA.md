@@ -38,13 +38,12 @@ Full candidate feature set: 64 original columns + 4 delta columns = 68. Delta = 
 The final model uses a compact set of 12 features, as explained in the Final feature selection section below.
 
 ## Missing values and quality
-- About 13% of feature values are missing (heart rate 29% at 5 min; wrist 8.5%; ankle 5.6%; leg air 11.4%; weather 6.8%), mostly from sensor loss.
+- Missing sensor values were counted on the development rows only (the 11 development participants, not the held-out test people). At the 5-minute window: heart rate 30.13%, wrist temperature 7.95%, ankle temperature 4.45%, lower-leg air temperature 8.41%. At the 60-minute window: heart rate 24.09%, wrist 7.67%, ankle 4.20%, lower-leg air 8.16%. Most gaps come from sensor loss.
 - 83 rows had all four core body signals missing and were removed (the sensor exclusion rule uses no label information).
 - Rows with missing target values are removed before creating the binary target.
 - Remaining gaps are filled with the **median**, fitted on training rows only (skin temperature is skewed: wrist skew -1.7).
 - No fully duplicated rows. 33 person-and-minute pairs have two **different** votes (kept, since they are different votes). The paper also flags person 4's answers as questionable.
 - Outliers are kept: wrist temperature 16 to 38 °C and heart rate 50 to 168 bpm are possible values, and very cold skin is the signal we look for.
-- Some extreme measurements were also observed during the final error analysis. Their physiological plausibility and sensor reliability require further investigation.
 
 ## Bias, privacy and limits
 - 14 adults (6 female, 8 male), mostly young, in Berkeley and San Francisco, in mild weather (outdoor about 10 to 16 °C). Not extreme cold, not a work setting with heavy clothing.

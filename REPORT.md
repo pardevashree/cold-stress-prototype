@@ -8,7 +8,7 @@
 
 **Verdict: Not feasible as stated.**
 
-The selected Logistic Regression model achieved a mean validation F1-score of 0.2294, exceeding both baselines, but its precision of 14.62% did not meet the predefined requirement of 25%. On three unseen participants, the model detected 55 of 70 cold observations but produced 367 false positives. More participants, improved sensor data quality and validation under realistic cold working conditions are needed before real-world deployment.
+The selected logistic regression model reached a mean validation recall of 0.633 but a precision of only 0.146, against the targets of recall ≥ 0.50 and precision ≥ 0.25 set in SCOPE.md. Its mean validation F1 of 0.229 beat the simple ankle-temperature rule (0.208) by only 0.02, which is less than the fold-to-fold spread of about 0.06. On the three unseen test participants it found 55 of 70 cold observations but raised 367 false alarms (precision 0.130, recall 0.786), and its F1 (0.2236) was lower than the ankle-temperature rule's (0.2828). More participants, better sensor data and validation under realistic cold conditions would have to change before this could be reconsidered.
 
 ## Problem and capstone link
 
@@ -75,6 +75,8 @@ Five-fold stratified grouped cross-validation was performed using seed 42. Every
 
 The held-out participants were evaluated only after model, feature and threshold selection.
 
+The three held-out participants were scored 3 times with the same frozen model and threshold (the saved versions v0001 and v0002, plus one fresh-clone verification run that created v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.  
+
 ### Features and leakage prevention
 
 Two feature sets were compared:
@@ -104,7 +106,7 @@ Three Logistic Regression regularization settings and two Random Forest depths w
 
 Logistic Regression with C=0.1, the compact feature set and threshold 0.5 was selected before held-out evaluation. Its performance was close to the leading candidates relative to their variation across folds, while requiring fewer sensor inputs and achieving higher recall.
 
-The PyTorch model did not improve mean F1, supporting the choice of the simpler classical model.
+The models were not tuned equally. Logistic regression and the forest were each tried with two or three settings, the PyTorch network with one setting (50 epochs), and only logistic regression had its decision threshold tuned. With all 68 features, the models' mean AUC scores were close (0.685 to 0.700), and the spread across folds (about 0.04 to 0.10) was larger than the gaps between models, so this comparison does not show that the network cannot do better. For the capstone we will tune all models the same way and use one threshold rule for each.
 
 ## Baseline and final results
 
@@ -118,7 +120,7 @@ The predefined success criteria were:
 - Achieve at least 50% mean validation recall.
 - Achieve at least 25% mean validation precision.
 
-The selected model exceeded both baselines but did not satisfy the precision requirement.
+In validation, the selected model exceeded both baselines on mean F1 but did not satisfy the precision requirement. On the held-out participants it did not beat the ankle-temperature rule.
 
 ### Cross-validation results
 
@@ -152,6 +154,8 @@ Seven thresholds from 0.3 to 0.9 were evaluated for Logistic Regression using de
 
 No tested configuration achieved both precision and recall targets. The compact model with threshold 0.5 was retained because of its higher recall and simpler inputs.
 
+The validation scores reported for the selected model are slightly optimistic, because the model, feature set and threshold were chosen as the best of several options on the same five folds. The held-out test is the fairer estimate, and it was lower (F1 0.224 on test against 0.229 in validation, with precision 0.130 against 0.146).
+
 Detailed results are saved in `reports/threshold_results.csv`.
 
 ### Final held-out evaluation
@@ -175,6 +179,8 @@ Detailed results are saved in `reports/threshold_results.csv`.
 The model detected 55 of 70 actual cold observations. However, only approximately 13% of its cold predictions were correct.
 
 The high false-alarm rate supports the verdict of not feasible as stated. No model settings or thresholds were changed based on held-out performance.
+
+On the same three held-out participants, the simple ankle-temperature rule reached an F1 of 0.2828, higher than the selected model's 0.2236. With only three participants and 70 cold observations this is a noisy comparison, but it is consistent with the validation result, where the model's advantage over the rule (0.02) was smaller than the fold-to-fold spread. The selected model therefore did not beat the simple baseline on unseen people, which meets the "not feasible as stated" condition in SCOPE.md.
 
 ### Per-participant evaluation
 
@@ -270,6 +276,8 @@ We recommend collecting wearable measurements from more diverse participants und
 
 Logistic Regression should remain an initial baseline because it performed competitively and was easier to explain and deploy.
 
+Before comparing models again, the neural network should be tuned as carefully as the other models, and every model should use the same rule for choosing its decision threshold. The label should also be reconsidered: a self-reported vote should be replaced or supported by an objective measure of cold stress that suits the capstone setting.
+
 The feasibility verdict could change if future experiments consistently exceed both baselines and achieve at least 25% precision and 50% recall on a larger independent participant-level dataset.
 
 Until then, the prototype should remain a research demonstration.
@@ -293,3 +301,4 @@ Until then, the prototype should remain a research demonstration.
 5. PyTorch documentation: https://pytorch.org/docs/
 6. Gradio documentation: https://www.gradio.app/docs
 7. OpenAI ChatGPT: used to assist with debugging, testing, interpretation and documentation.
+8. Anthropic Claude: used to explain concepts, plan the data preparation and review the wording of documentation. Team members checked all reported numbers against the saved result files.
