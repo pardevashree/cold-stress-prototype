@@ -1,0 +1,40 @@
+FRESH-CLONE VERIFICATION
+
+Date: December 12, 2026
+Repository: cold-stress-prototype
+Branch: feature/model-training
+Verified commit: ac4504a
+
+Environment:
+- Fresh Conda environment: coldstress-check
+- Python: 3.11.18
+- Dependency check: No broken requirements found.
+
+Automated quality checks:
+- pytest: 54 passed in 162.85 seconds.
+- Ruff format: 24 files already formatted.
+- Ruff lint: All checks passed.
+
+An initial formatting issue in finalize.py was corrected, committed,
+pushed and successfully rechecked in the fresh clone.
+
+Training command:
+python -m coldstress.retrain
+
+Training completed successfully.
+New model version: v0003.
+Previous model versions preserved.
+
+Reproducibility comparison:
+- reports/results.csv: Identical.
+- reports/cv_results.csv: Identical.
+- reports/threshold_results.csv: Identical.
+- reports/per_participant.csv: Identical.
+- reports/final.json: Identical except for run ID and model version.
+
+Conclusion:
+The backend workflow was successfully reproduced from a fresh GitHub
+clone and a newly created Conda environment. All compared numerical
+results remained unchanged.
+
+Final integrated application and deployment verification are pending.

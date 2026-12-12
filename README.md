@@ -368,7 +368,21 @@ The backend currently has 54 passing automated tests, covering:
 - Prediction ranges.
 - Versioned storage and experiment tracking.
 
-Local testing passed. Fresh-clone verification will be completed before final submission.
+### Fresh-clone verification
+
+The backend was successfully verified from a fresh GitHub clone and a newly created Conda environment.
+
+- Dependency check: No broken requirements.
+- Automated tests: 54 passed.
+- Ruff formatting: 24 files correctly formatted.
+- Ruff linting: All checks passed.
+- Single-command training: Completed successfully.
+- Numerical reproducibility: All compared evaluation metrics remained identical.
+- Model registry: Created `v0003` without overwriting previous versions.
+
+Detailed verification evidence is available in [`reports/fresh_clone_check.txt`](reports/fresh_clone_check.txt).
+
+Final integrated application and deployment verification remain pending.
 
 ## 14. Limitations
 

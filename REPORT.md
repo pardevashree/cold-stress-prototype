@@ -247,7 +247,7 @@ All 54 automated tests passed locally, including parametrized tests for data int
 
 A local CPU prediction, including initial model loading and integrity verification, completed in 0.5762 seconds, meeting the five-second requirement. Evidence is saved in `reports/prediction_check.txt`.
 
-Fresh-clone verification and final application checks remain pending.
+Fresh-clone verification was completed successfully using a newly created Conda environment. All 54 tests passed, Ruff formatting and linting passed, and the complete training workflow reproduced identical evaluation metrics while creating model version `v0003`. Detailed evidence is saved in `reports/fresh_clone_check.txt`. Final integrated application and deployment checks remain pending.
 
 A sponsor deployment would require reliable sensor collection, external validation and procedures for handling false alarms.
 
