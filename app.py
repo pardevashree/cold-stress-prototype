@@ -85,7 +85,7 @@ with gr.Blocks() as demo:
     with gr.Accordion("How to use", open=False):
         gr.Markdown(
             """
-            1. Enter the 5-minute and 60-minute sensor readings.
+            1. Enter the average sensor measurements for the previous 5 and 60 minutes.
             2. Leave unavailable measurements blank.
             3. Click **Predict Cold Sensation**.
             4. Use **Load Example** to try sample measurements.
@@ -100,22 +100,22 @@ with gr.Blocks() as demo:
             gr.Markdown("### 5-Minute Readings")
 
             hr_5 = gr.Textbox(
-                label="Heart Rate",
+                label="Mean Heart Rate (bpm)",
                 placeholder="Enter heart rate",
                 value="",
             )
             wrist_5 = gr.Textbox(
-                label="Wrist Temperature",
+                label="Mean Wrist Skin Temperature (°C)",
                 placeholder="Enter temperature",
                 value="",
             )
             ankle_5 = gr.Textbox(
-                label="Ankle Temperature",
+                label="Mean Ankle Skin Temperature (°C)",
                 placeholder="Enter temperature",
                 value="",
             )
             pant_5 = gr.Textbox(
-                label="Pant Temperature",
+                label="Mean Lower-Leg Air Temperature (°C)",
                 placeholder="Enter temperature",
                 value="",
             )
@@ -124,22 +124,22 @@ with gr.Blocks() as demo:
             gr.Markdown("### 60-Minute Readings")
 
             hr_60 = gr.Textbox(
-                label="Heart Rate",
+                label="Mean Heart Rate (bpm)",
                 placeholder="Enter heart rate",
                 value="",
             )
             wrist_60 = gr.Textbox(
-                label="Wrist Temperature",
+                label="Mean Wrist Skin Temperature (°C)",
                 placeholder="Enter temperature",
                 value="",
             )
             ankle_60 = gr.Textbox(
-                label="Ankle Temperature",
+                label="Mean Ankle Skin Temperature (°C)",
                 placeholder="Enter temperature",
                 value="",
             )
             pant_60 = gr.Textbox(
-                label="Pant Temperature",
+                label="Mean Lower-Leg Air Temperature (°C)",
                 placeholder="Enter temperature",
                 value="",
             )
