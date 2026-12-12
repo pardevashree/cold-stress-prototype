@@ -1,0 +1,22 @@
+{
+  "model": "logistic_C_0.1",
+  "feature_set": "compact",
+  "feature_count": 12,
+  "threshold": 0.5,
+  "development_rows": 2831,
+  "test_rows": 929,
+  "data_sha256": "5cf458abe9bcf3dc607f8807f8e2502bcdde69c78a4affa9fbbca238233471c2",
+  "metrics": {
+    "accuracy": 0.5888051668460711,
+    "precision": 0.13033175355450238,
+    "recall": 0.7857142857142857,
+    "f1": 0.22357723577235772,
+    "tn": 492,
+    "fp": 367,
+    "fn": 15,
+    "tp": 55,
+    "roc_auc": 0.7550640279394645,
+    "average_precision": 0.17390458710896825
+  },
+  "version": "v0001"
+}
