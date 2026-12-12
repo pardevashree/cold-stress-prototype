@@ -29,9 +29,7 @@ def load_raw(cfg: dict) -> pd.DataFrame:
     actual_hash = file_hash(str(path))
 
     if actual_hash != expected_hash:
-        raise ValueError(
-            "Dataset fingerprint mismatch. Please use the original dataset."
-        )
+        raise ValueError("Dataset fingerprint mismatch. Please use the original dataset.")
 
     df = pd.read_csv(path)
     df[cfg["data"]["time_column"]] = pd.to_datetime(df[cfg["data"]["time_column"]])
