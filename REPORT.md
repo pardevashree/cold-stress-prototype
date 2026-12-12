@@ -106,7 +106,7 @@ Three Logistic Regression regularization settings and two Random Forest depths w
 
 Logistic Regression with C=0.1, the compact feature set and threshold 0.5 was selected before held-out evaluation. Its performance was close to the leading candidates relative to their variation across folds, while requiring fewer sensor inputs and achieving higher recall.
 
-The PyTorch model did not improve mean F1, supporting the choice of the simpler classical model.
+The models were not tuned equally. Logistic regression and the forest were each tried with two or three settings, the PyTorch network with one setting (50 epochs), and only logistic regression had its decision threshold tuned. The models' AUC scores were close (about 0.69 to 0.70), so this comparison does not show that the network cannot do better. For the capstone we will tune all models the same way and use one threshold rule for each.
 
 ## Baseline and final results
 
