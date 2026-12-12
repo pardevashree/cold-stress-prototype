@@ -299,3 +299,4 @@ Until then, the prototype should remain a research demonstration.
 5. PyTorch documentation: https://pytorch.org/docs/
 6. Gradio documentation: https://www.gradio.app/docs
 7. OpenAI ChatGPT: used to assist with debugging, testing, interpretation and documentation.
+8. Anthropic Claude: used to explain concepts, plan the data preparation and review the wording of documentation. Team members checked all reported numbers against the saved result files.

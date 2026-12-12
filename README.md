@@ -420,6 +420,7 @@ Video link: Pending final recording.
 - PyTorch documentation: https://pytorch.org/docs/
 - Gradio documentation: https://www.gradio.app/docs
 - OpenAI ChatGPT: used to assist with code development, debugging, testing and documentation.
+- Anthropic Claude: used to explain concepts, plan the data preparation and review the wording of documentation. Team members checked all reported numbers against the saved result files.
 
 ## 18. Confidentiality
 
