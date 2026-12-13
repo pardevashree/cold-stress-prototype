@@ -310,8 +310,10 @@ The final evaluation metrics and dataset fingerprints matched exactly between ve
 Start the Gradio application locally:
 
 ```bash
-MODEL_VERSION=v0001 python app.py
+python app.py
 ```
+
+The default model version is `v0003`. To use another version, set the `MODEL_VERSION` environment variable (for example `MODEL_VERSION=v0001`).
 
 The application uses eight sensor measurements:
 
@@ -346,9 +348,9 @@ Sensor input limits and the default model version are defined in
 `configs/base.yaml`. Supported environment variables are documented
 in `.env.example`.
 
-### Hugging Face Space
+### Deployment
 
-Deployment link: Pending team integration.
+The application is not deployed on a Hugging Face Space, because Gradio Spaces required a paid plan at submission time and this project allows no paid hosting. It runs locally with `python app.py` (default model version v0003). Evidence: `reports/app_check.txt`.
 
 ## 13. Testing
 
@@ -360,7 +362,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-The backend currently has 54 passing automated tests, covering:
+The backend currently has 66 passing automated tests, covering:
 
 - Data cleaning and target creation.
 - Dataset integrity and missing files.
@@ -374,9 +376,8 @@ The backend currently has 54 passing automated tests, covering:
 
 ### Fresh-clone verification
 
-The backend was successfully verified from a fresh GitHub clone and a newly created Conda environment.
+The backend was successfully verified from a fresh GitHub clone and a newly created Conda environment (earlier check, before the application was added).
 
-- Dependency check: No broken requirements.
 - Automated tests: 54 passed.
 - Ruff formatting: 24 files correctly formatted.
 - Ruff linting: All checks passed.
@@ -386,7 +387,7 @@ The backend was successfully verified from a fresh GitHub clone and a newly crea
 
 Detailed verification evidence is available in [`reports/fresh_clone_check.txt`](reports/fresh_clone_check.txt).
 
-Final integrated application and deployment verification remain pending.
+The final integrated version (v0003, including the application) passed 66 tests with 26 files correctly formatted.
 
 ## 14. Limitations
 
@@ -410,7 +411,9 @@ Further research should collect more diverse data from individuals working in co
 
 ## 16. Demonstration Video
 
-Video link: Pending final recording.
+Video link: https://drive.google.com/file/d/15Pm496pa1P47I-EInMO3Hk3ZxrgZ8Lhu/view?usp=sharing
+
+The video demonstrates the application running locally.
 
 ## 17. Sources and AI Assistance
 
