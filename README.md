@@ -186,7 +186,7 @@ Missing-value imputation and feature scaling are fitted on training rows only.
 
 The held-out test set was not used for model or threshold selection.
 
-The three held-out participants were scored 3 times with the same frozen model and threshold (the saved versions v0001 and v0002, plus one fresh-clone verification run that created v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.  
+The three held-out participants were scored 3 times with the same frozen model and threshold (saved versions v0001, v0002 and v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.
 
 ## 8. Model Comparison
 
@@ -310,8 +310,10 @@ The final evaluation metrics and dataset fingerprints matched exactly between ve
 Start the Gradio application locally:
 
 ```bash
-MODEL_VERSION=v0001 python app.py
+python app.py
 ```
+
+The default model version is `v0003`. To use another version, set the `MODEL_VERSION` environment variable (for example `MODEL_VERSION=v0001`).
 
 The application uses eight sensor measurements:
 
@@ -348,7 +350,7 @@ in `.env.example`.
 
 ### Deployment
 
-The application is not deployed on a Hugging Face Space, because Gradio Spaces required a paid plan at submission time and this project allows no paid hosting. It runs locally with `MODEL_VERSION=v0001 python app.py`. Evidence: `reports/app_check.txt`.
+The application is not deployed on a Hugging Face Space, because Gradio Spaces required a paid plan at submission time and this project allows no paid hosting. It runs locally with `python app.py` (default model version v0003). Evidence: `reports/app_check.txt`.
 
 ## 13. Testing
 
