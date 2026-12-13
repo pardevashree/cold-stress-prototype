@@ -1,0 +1,122 @@
+APPLICATION INTEGRATION VERIFICATION
+
+Date: December 12, 2026
+Repository: cold-stress-prototype
+Application branch: feature/gradio-app
+Backend branch: feature/model-training
+Local testing branch: test/gradio-integration
+
+Test environment:
+- Conda environment: coldstress
+- Python: 3.11.18
+- Application framework: Gradio
+- Model version: v0001
+- Decision threshold: 0.5
+
+Integration setup:
+- Created a temporary local integration branch.
+- Merged the latest backend changes into the testing branch.
+- No merge conflicts were encountered.
+- Original remote branches remained unchanged.
+
+MANUAL APPLICATION TESTING
+
+1. Application launch
+   Result: Application launched successfully.
+   Status: PASSED
+
+2. Valid sensor measurements
+   Expected: 30.09% cold probability, Not cold.
+   Actual: 30.09% cold probability, Not cold.
+   Status: PASSED
+
+3. Missing sensor measurement
+   Expected: 34.53% cold probability, Not cold.
+   Actual: 34.53% cold probability, Not cold.
+   Status: PASSED
+
+4. Out-of-range input
+   Input: Heart rate of 500 bpm.
+   Result: Input rejected with the correct validation message.
+   Status: PASSED
+
+5. Non-numeric input
+   Result: Invalid input rejected.
+   Status: PASSED
+
+6. All measurements missing
+   Result: Prediction rejected with an error message.
+   Status: PASSED
+
+7. Model version and decision threshold
+   Expected: v0001 and 50%.
+   Actual: v0001 and 50%.
+   Status: PASSED
+
+8. Available measurement count
+   Complete inputs: 8/8.
+   One missing measurement: 7/8.
+   Status: PASSED
+
+Manual integration checks: 8/8 passed.
+
+AUTOMATED BACKEND TESTING
+
+Command:
+python -m pytest -v
+
+Result:
+54 passed in 2.93 seconds.
+
+CODE QUALITY CHECKS
+
+Formatting command:
+python -m ruff format --check .
+
+Result:
+24 files already formatted.
+
+Linting command:
+python -m ruff check .
+
+Result:
+All checks passed.
+
+CONCLUSION
+
+The Gradio application was successfully integrated with the updated prediction backend in a temporary local testing branch.
+
+All manual integration checks and automated backend tests passed. Prediction results remained consistent, and missing measurements and invalid inputs were handled correctly.
+
+Ruff formatting and linting checks passed without requiring additional code changes.
+
+Final deployment verification is pending.
+
+The application remains a research feasibility prototype and is not intended for medical or occupational safety decisions.
+
+## Additional Integration Verification - Model v0003
+
+Date: December 12, 2026
+Backend commit: 6f87324
+Local integration branch: test/gradio-v0003
+Model version: v0003
+
+Manual integration testing:
+- Application launch: PASSED
+- Valid inputs: PASSED (30.09%, Not cold)
+- Missing sensor input: PASSED (34.53%, Not cold, 7/8 measurements)
+- Invalid heart rate: PASSED
+- All inputs missing: PASSED
+- Non-numeric input: PASSED
+- Model version display: PASSED
+- Decision threshold and available measurements: PASSED
+
+Automated testing:
+- pytest: 66 passed in 4.09 seconds.
+- Ruff formatting: 26 files already formatted.
+- Ruff linting: All checks passed.
+
+Conclusion:
+The Gradio application is compatible with the updated backend and model version v0003. No application code changes were required for this integration.
+
+The application remains a research feasibility prototype. Successful integration testing does not imply that the model meets all predictive performance criteria.
