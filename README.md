@@ -360,7 +360,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-The backend currently has 54 passing automated tests, covering:
+The backend currently has 66 passing automated tests, covering:
 
 - Data cleaning and target creation.
 - Dataset integrity and missing files.
@@ -374,9 +374,8 @@ The backend currently has 54 passing automated tests, covering:
 
 ### Fresh-clone verification
 
-The backend was successfully verified from a fresh GitHub clone and a newly created Conda environment.
+The backend was successfully verified from a fresh GitHub clone and a newly created Conda environment (earlier check, before the application was added).
 
-- Dependency check: No broken requirements.
 - Automated tests: 54 passed.
 - Ruff formatting: 24 files correctly formatted.
 - Ruff linting: All checks passed.
@@ -385,6 +384,8 @@ The backend was successfully verified from a fresh GitHub clone and a newly crea
 - Model registry: Created `v0003` without overwriting previous versions.
 
 Detailed verification evidence is available in [`reports/fresh_clone_check.txt`](reports/fresh_clone_check.txt).
+
+The final integrated version (v0003, including the application) passed 66 tests with 26 files correctly formatted.
 
 ## 14. Limitations
 
