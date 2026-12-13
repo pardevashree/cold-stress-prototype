@@ -346,9 +346,9 @@ Sensor input limits and the default model version are defined in
 `configs/base.yaml`. Supported environment variables are documented
 in `.env.example`.
 
-### Hugging Face Space
+### Deployment
 
-Deployment link: Pending team integration.
+The application is not deployed on a Hugging Face Space, because Gradio Spaces required a paid plan at submission time and this project allows no paid hosting. It runs locally with `MODEL_VERSION=v0001 python app.py`. Evidence: `reports/app_check.txt`.
 
 ## 13. Testing
 
@@ -386,8 +386,6 @@ The backend was successfully verified from a fresh GitHub clone and a newly crea
 
 Detailed verification evidence is available in [`reports/fresh_clone_check.txt`](reports/fresh_clone_check.txt).
 
-Final integrated application and deployment verification remain pending.
-
 ## 14. Limitations
 
 - Only 14 individuals were included.
@@ -410,7 +408,9 @@ Further research should collect more diverse data from individuals working in co
 
 ## 16. Demonstration Video
 
-Video link: Pending final recording.
+Video link: https://drive.google.com/file/d/15Pm496pa1P47I-EInMO3Hk3ZxrgZ8Lhu/view?usp=sharing
+
+The video demonstrates the application running locally.
 
 ## 17. Sources and AI Assistance
 

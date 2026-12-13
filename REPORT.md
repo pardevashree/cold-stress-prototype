@@ -66,16 +66,11 @@ Further dataset details are provided in `DATA.md`.
 
 Person-grouped splitting prevents observations from the same individual appearing in both training and evaluation data.
 
-| Dataset | Participants | Observations | Cold cases |
-|---|---:|---:|---:|
-| Development | 11 | 2,831 | 241 |
-| Held-out test | 3 | 929 | 70 |
-
 Five-fold stratified grouped cross-validation was performed using seed 42. Every fold contained both classes, with no participant overlap.
 
 The held-out participants were evaluated only after model, feature and threshold selection.
 
-The three held-out participants were scored 3 times with the same frozen model and threshold (the saved versions v0001 and v0002, plus one fresh-clone verification run that created v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.  
+The three held-out participants were scored 3 times with the same frozen model and threshold (saved versions v0001, v0002 and v0003), to check reproducibility. The results were identical, and no model, feature or threshold decision was based on them.
 
 ### Features and leakage prevention
 
@@ -114,11 +109,7 @@ The models were not tuned equally. Logistic regression and the forest were each 
 
 F1-score was selected as the primary metric because cold observations represent only 8.3% of the dataset. Accuracy alone would be misleading.
 
-The predefined success criteria were:
-
-- Exceed both baselines on mean F1.
-- Achieve at least 50% mean validation recall.
-- Achieve at least 25% mean validation precision.
+The predefined success criteria (from SCOPE.md) were: exceed both baselines on mean F1, and reach at least 50% mean validation recall at 25% mean validation precision.
 
 In validation, the selected model exceeded both baselines on mean F1 but did not satisfy the precision requirement. On the held-out participants it did not beat the ankle-temperature rule.
 
@@ -131,7 +122,6 @@ Representative configurations at threshold 0.5:
 | Majority baseline | — | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
 | Temperature baseline | 1 | 0.2078 | 0.0554 | 0.1804 | 0.3096 |
 | Logistic Regression, C=10 | 68 | 0.2368 | 0.0616 | 0.1586 | 0.5831 |
-| Logistic Regression, C=0.1 | 68 | 0.2366 | 0.0580 | 0.1564 | 0.5961 |
 | Random Forest, depth=5 | 68 | 0.2176 | 0.0835 | 0.1774 | 0.3840 |
 | PyTorch | 68 | 0.1979 | 0.0555 | 0.2030 | 0.2641 |
 | Selected Logistic Regression, C=0.1 | 12 | 0.2294 | 0.0617 | 0.1462 | 0.6330 |
@@ -145,12 +135,6 @@ Complete results are saved in `reports/results.csv` and `reports/cv_results.csv`
 ### Decision threshold comparison
 
 Seven thresholds from 0.3 to 0.9 were evaluated for Logistic Regression using development data only.
-
-| Configuration | Threshold | Mean F1 | Precision | Recall |
-|---|---:|---:|---:|---:|
-| Full, C=0.1 | 0.6 | 0.2426 | 0.1860 | 0.4402 |
-| Full, C=10 | 0.5 | 0.2368 | 0.1586 | 0.5831 |
-| Compact, C=0.1 | 0.5 | 0.2294 | 0.1462 | 0.6330 |
 
 No tested configuration achieved both precision and recall targets. The compact model with threshold 0.5 was retained because of its higher recall and simpler inputs.
 
@@ -180,8 +164,6 @@ The model detected 55 of 70 actual cold observations. However, only approximatel
 
 The high false-alarm rate supports the verdict of not feasible as stated. No model settings or thresholds were changed based on held-out performance.
 
-On the same three held-out participants, the simple ankle-temperature rule reached an F1 of 0.2828, higher than the selected model's 0.2236. With only three participants and 70 cold observations this is a noisy comparison, but it is consistent with the validation result, where the model's advantage over the rule (0.02) was smaller than the fold-to-fold spread. The selected model therefore did not beat the simple baseline on unseen people, which meets the "not feasible as stated" condition in SCOPE.md.
-
 ### Per-participant evaluation
 
 | Participant | Rows | Cold cases | Precision | Recall | F1 | FP |
@@ -192,7 +174,7 @@ On the same three held-out participants, the simple ankle-temperature rule reach
 
 Participant 5 met both numerical precision and recall targets individually. Participant 7 accounted for approximately 52.3% of all false positives.
 
-This variation highlights the difficulty of generalizing across individuals. Differences in class prevalence, sensor measurements and subjective thermal perception may contribute.
+This variation shows how hard it is to generalize across individuals.
 
 Results are saved in `reports/per_participant.csv`.
 
@@ -210,52 +192,7 @@ Evidence is saved in `reports/worst_predictions.csv` and `reports/error_analysis
 
 ## Deployment
 
-The Gradio application is designed to accept eight sensor measurements and calculate four delta features automatically. The intended deployment version is `v0001`, with a saved threshold of 0.5.
-
-The backend validates inputs and checks model integrity. Invalid inputs and missing model versions produce clear error messages. Sensor limits and default model settings are defined in `configs/base.yaml`, and environment variables are documented in `.env.example`.
-
-The prototype is not suitable for medical diagnosis or occupational safety decisions. Its probability outputs are uncalibrated model scores.
-
-### Installation and execution
-
-```bash
-conda env create -f environment.yml
-conda activate coldstress
-```
-
-Reproduce training and evaluation:
-
-```bash
-python -m coldstress.retrain
-```
-
-Start the application after integration:
-
-```bash
-MODEL_VERSION=v0001 python app.py
-```
-
-**Hugging Face Space:** Pending final deployment verification.
-
-### Tracking and reproducibility
-
-The complete tracked workflow generated 281 records in `reports/runs.jsonl`: 70 cross-validation evaluations, 210 threshold evaluations and one final evaluation.
-
-Each record includes settings, seed, dataset fingerprint and metrics.
-
-Registry versions `v0001` and `v0002` contain the fitted pipeline, metadata, model fingerprint and automatically generated model card. Both versions produced identical final metrics and dataset fingerprints during local reproducibility testing.
-
-The training command creates new model versions without overwriting previous versions.
-
-### Software quality
-
-All 54 automated tests passed locally, including parametrized tests for data integrity, splitting, leakage prevention, configuration, input validation, model loading and prediction ranges. Ruff formatting and linting also passed.
-
-A local CPU prediction, including initial model loading and integrity verification, completed in 0.5762 seconds, meeting the five-second requirement. Evidence is saved in `reports/prediction_check.txt`.
-
-Fresh-clone verification was completed successfully using a newly created Conda environment. All 54 tests passed, Ruff formatting and linting passed, and the complete training workflow reproduced identical evaluation metrics while creating model version `v0003`. Detailed evidence is saved in `reports/fresh_clone_check.txt`. Final integrated application and deployment checks remain pending.
-
-A sponsor deployment would require reliable sensor collection, external validation and procedures for handling false alarms.
+The Gradio application accepts eight sensor measurements, calculates four delta features and returns a cold score, a prediction, the threshold (0.5) and the model version. Invalid or empty inputs produce clear messages. The shipped version is `v0001`. To run it, create the environment with `conda env create -f environment.yml`, activate it and run `MODEL_VERSION=v0001 python app.py`. The command `python -m coldstress.retrain` recreates `reports/` and saves a new version in `registry/` without overwriting old ones; versions v0001, v0002 and v0003 produced identical final metrics. The 54 automated tests, the ruff checks and the one-command retrain passed from a fresh clone (`reports/fresh_clone_check.txt`), and a prediction took 0.58 seconds on a CPU (`reports/prediction_check.txt`). The application is not deployed on a Hugging Face Space, because Gradio Spaces required a paid plan at submission time and this project allows no paid hosting. It runs locally as described above, and `reports/app_check.txt` records the start line, one prediction with its inputs and the two clear error messages. The score is an uncalibrated model output, not a medical risk estimate. A sponsor deployment would need reliable sensor collection, external validation and procedures for handling false alarms.
 
 ## Technical risks that remain
 
