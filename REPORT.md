@@ -243,7 +243,7 @@ The complete tracked workflow generated 281 records in `reports/runs.jsonl`: 70 
 
 Each record includes settings, seed, dataset fingerprint and metrics.
 
-Registry versions `v0001` and `v0002` contain the fitted pipeline, metadata, model fingerprint and automatically generated model card. Both versions produced identical final metrics and dataset fingerprints during local reproducibility testing.
+Registry versions `v0001`, `v0002` and `v0003` contain the fitted pipeline, metadata, model fingerprint and automatically generated model card. Both versions produced identical final metrics and dataset fingerprints during local reproducibility testing.
 
 The training command creates new model versions without overwriting previous versions.
 
